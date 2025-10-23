@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD Financieras</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Financieras</h1>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Nueva/Editar Financiera</h2>
+      <form id="financieraForm">
+        <input type="hidden" id="id" />
+        <div class="grid">
+          <label>
+            <span>Nombre</span>
+            <input type="text" id="nombre" required />
+          </label>
+          <label>
+            <span>Tipo</span>
+            <select id="tipo" required>
+              <option value="Banco">Banco</option>
+              <option value="Cooperativa">Cooperativa</option>
+              <option value="Fintech">Fintech</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </label>
+          <label>
+            <span>Teléfono</span>
+            <input type="tel" id="telefono" />
+          </label>
+          <label>
+            <span>Dirección</span>
+            <input type="text" id="direccion" />
+          </label>
+          <label>
+            <span>Estado</span>
+            <select id="estado">
+              <option value="activo" selected>Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="saveBtn">Guardar</button>
+          <button type="button" id="resetBtn" class="secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Listado</h2>
+        <input type="search" id="buscar" placeholder="Buscar por nombre..." />
+      </div>
+
+      <div class="table-responsive">
+        <table id="tabla">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Tipo</th>
+              <th>Teléfono</th>
+              <th>Dirección</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>CRUD demo con HTML, CSS, JS (fetch) y PHP REST API</small>
+  </footer>
+
+  <script>
+    window.API_BASE = '../backend/api/financieras.php';
+  </script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
